@@ -3,108 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Songkran Countdown 2027</title>
+    <title>My Cool Page</title>
     <style>
         body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-            margin: 0;
-            height: 100vh;
+            background-color: #121212;
+            color: #ffffff;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            text-align: center;
         }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        .card {
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid #333;
         }
-        #countdown {
-            font-size: 2rem;
-            font-weight: bold;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            margin: 20px 0;
-        }
-        button {
-            background-color: #00eaff;
-            color: #121212;
+        h1 { color: #00ffcc; }
+        .btn {
+            background: #00ffcc;
             border: none;
-            padding: 15px 30px;
-            font-size: 1.2rem;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 20px;
             font-weight: bold;
-            border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0, 234, 255, 0.4);
-            transition: 0.2s;
-        }
-        button:active {
-            transform: scale(0.95);
         }
     </style>
 </head>
 <body>
 
-    <h1>💦 นับถอยหลังสู่สงกรานต์ 2027 💦</h1>
-    <p>เว็บนี้อัปเดตล่าสุดผ่านมือถือสำเร็จแล้ว!</p>
-
-    <div id="countdown">กำลังคำนวณเวลา...</div>
-
-    <button onclick="playSplash()">💦 สาดน้ำใส่จอ! 💦</button>
+    <div class="card">
+        <h1>อัปเดตสำเร็จ!</h1>
+        <p>ตอนนี้เว็บผมกลายเป็น Dark Mode แล้ว</p>
+        <button class="btn" onclick="sayHi()">กดทักทาย</button>
+    </div>
 
     <script>
-        // ตั้งเวลาวันสงกรานต์ปีหน้า (13 เมษายน 2027)
-        const targetDate = new Date("April 13, 2027 00:00:00").getTime();
-
-        const timer = setInterval(function() {
-            const now = new Date().getTime();
-            const distance = targetDate - now;
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("countdown").innerHTML = 
-                days + " วัน " + hours + " ชั่วโมง " + minutes + " นาที " + seconds + " วินาที ";
-
-            if (distance < 0) {
-                clearInterval(timer);
-                document.getElementById("countdown").innerHTML = "สุขสันต์วันสงกรานต์! 🎉";
-            }
-        }, 1000);
-
-        // ระบบกดปุ่มสาดน้ำ (เล่นเสียงบี๊บจำลอง)
-        function playSplash() {
-            const context = new (window.AudioContext || window.webkitAudioContext)();
-            const oscillator = context.createOscillator();
-            const gain = context.createGain();
-            
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(150, context.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(600, context.currentTime + 0.3);
-            
-            gain.gain.setValueAtTime(0.3, context.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.3);
-            
-            oscillator.connect(gain);
-            gain.connect(context.destination);
-            
-            oscillator.start();
-            oscillator.stop(context.currentTime + 0.3);
-            
-            alert("ซู่ซ่า! คุณโดนสาดน้ำแล้ว 🌊");
+        function sayHi() {
+            alert("เฮลโหล! ผมอัปเดตผ่านมือถือเองแหละ ✌️");
         }
     </script>
 
 </body>
 </html>
-
